@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>KOI-NO-OTO（コイノオト）| 赤ヘルファンのための応援コミュニティアプリ</title>
+  <style>
+    :root {
+      --crimson: #C8102E;
+      --crimson-dark: #96091F;
+      --crimson-light: #FF2A4B;
+      --crimson-soft: #FFF1F3;
+      --gold: #F5B800;
+      --turf: #1E5631;
+      --ink: #1A1A1F;
+      --muted: #5A5A66;
+      --bg: #FAFAFC;
+      --card: #FFFFFF;
+      --border: #E8E8EE;
+      --shadow: 0 18px 40px rgba(200, 16, 46, 0.10);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(200, 16, 46, 0.28);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-weight: 900;
+      font-size: 1.2rem;
+      letter-spacing: 0.04em;
+      color: var(--crimson);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--crimson);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(200, 16, 46, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(200, 16, 46, 0.36);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--crimson);
+      border: 2px solid var(--crimson);
+    }
+
+    .btn-outline:hover {
+      background: var(--crimson-soft);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background: radial-gradient(circle at 82% 22%, rgba(200, 16, 46, 0.14), transparent 50%),
+                  linear-gradient(180deg, #FFF5F6 0%, #FAFAFC 100%);
+      padding: 72px 24px 90px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid rgba(200, 16, 46, 0.25);
+      color: var(--crimson);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(200, 16, 46, 0.08);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3.35rem);
+      font-weight: 900;
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--crimson);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero p.lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin-bottom: 32px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--crimson);
+      line-height: 1.2;
+    }
+
+    .stat-item span {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Phone Mockup */
+    .phone-wrap {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .phone-frame {
+      width: 320px;
+      background: #141418;
+      border-radius: 42px;
+      padding: 14px;
+      box-shadow: 0 28px 60px rgba(26, 26, 31, 0.25), 0 0 0 2px #2E2E36;
+      position: relative;
+    }
+
+    .phone-notch {
+      width: 120px;
+      height: 22px;
+      background: #141418;
+      border-radius: 0 0 14px 14px;
+      margin: 0 auto 8px;
+    }
+
+    .phone-screen {
+      background: #fff;
+      border-radius: 30px;
+      overflow: hidden;
+      min-height: 540px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-topbar {
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      color: #fff;
+      padding: 16px 18px 14px;
+    }
+
+    .app-topbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      opacity: 0.9;
+      margin-bottom: 6px;
+    }
+
+    .live-pill {
+      background: var(--gold);
+      color: #1A1A1F;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+    }
+
+    .scoreboard-mini {
+      background: rgba(0, 0, 0, 0.22);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+    }
+
+    .score-num {
+      font-size: 1.35rem;
+      color: var(--gold);
+    }
+
+    .app-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #F4F4F7;
+      padding: 4px;
+      margin: 12px;
+      border-radius: 12px;
+      gap: 4px;
+    }
+
+    .app-tab-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 4px;
+      border-radius: 9px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .app-tab-btn.active {
+      background: #fff;
+      color: var(--crimson);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .app-body {
+      padding: 4px 16px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .chant-box {
+      background: var(--crimson-soft);
+      border: 1px solid rgba(200, 16, 46, 0.2);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .chant-box small {
+      color: var(--crimson);
+      font-weight: 800;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .chant-lyrics {
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .squat-trigger {
+      width: 100%;
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-light));
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      padding: 14px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(200, 16, 46, 0.28);
+      transition: transform 0.1s;
+    }
+
+    .squat-trigger:active {
+      transform: scale(0.96);
+    }
+
+    .squat-meter {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .squat-meter strong {
+      color: var(--crimson);
+      font-size: 1.15rem;
+    }
+
+    .feed-item {
+      border-bottom: 1px solid var(--border);
+      padding: 9px 0;
+      font-size: 0.8rem;
+    }
+
+    .feed-item:last-child {
+      border-bottom: none;
+    }
+
+    .feed-user {
+      font-weight: 800;
+      color: var(--crimson);
+      margin-right: 6px;
+    }
+
+    .spot-card {
+      background: #F8F8FA;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+    }
+
+    .spot-card strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    /* Section General */
+    section {
+      padding: 84px 24px;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 54px;
+    }
+
+    .section-kicker {
+      color: var(--crimson);
+      font-weight: 900;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px 26px;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+      border-color: rgba(200, 16, 46, 0.25);
+    }
+
+    .feature-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      margin-bottom: 18px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    /* Culture Banner */
+    .culture-section {
+      background: linear-gradient(135deg, var(--crimson-dark) 0%, var(--crimson) 100%);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .culture-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .culture-section h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 18px;
+    }
+
+    .culture-section p {
+      opacity: 0.92;
+      margin-bottom: 24px;
+      font-size: 1.02rem;
+    }
+
+    .culture-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .culture-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .rank-card {
+      background: #fff;
+      color: var(--ink);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
+    }
+
+    .rank-card h3 {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--crimson);
+      margin-bottom: 6px;
+    }
+
+    .rank-tier {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #F8F8FA;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .rank-badge {
+      background: var(--crimson);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Voices */
+    .voices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .voice-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .voice-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+    }
+
+    .voice-meta strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .voice-meta span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 20px 24px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .faq-a {
+      padding: 0 24px 20px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      display: none;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    /* CTA */
+    .cta-box {
+      background: var(--crimson-soft);
+      border: 2px solid rgba(200, 16, 46, 0.2);
+      border-radius: 28px;
+      padding: 56px 32px;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .cta-box p {
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto 28px;
+    }
+
+    .store-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .store-btn {
+      background: var(--ink);
+      color: #fff;
+      padding: 14px 26px;
+      border-radius: 14px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .store-btn:hover {
+      background: var(--crimson);
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      background: #141418;
+      color: #A0A0AB;
+      padding: 48px 24px 36px;
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 1px solid #282830;
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #A0A0AB;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    .disclaimer {
+      max-width: 1160px;
+      margin: 0 auto;
+      font-size: 0.78rem;
+      color: #777784;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 24, 0.65);
+      display: none;
+      place-items: center;
+      z-index: 200;
+      padding: 20px;
+    }
+
+    .modal-backdrop.show {
+      display: grid;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 24px;
+      max-width: 420px;
+      width: 100%;
+      padding: 32px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .culture-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding-top: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <!-- Crimson Helmet & Wave SVG Motif -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M4 14C4 8.5 8 5 13 5C17.5 5 20 8 20 12.5V15H16.5C15.5 15 14.5 16 14.5 17V18H7C5.3 18 4 16.7 4 15V14Z" fill="#FFFFFF"/>
+            <path d="M18.5 12.5H22V14.5H18.5V12.5Z" fill="#F5B800"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">KOI-NO-OTO</span>
+          <span class="brand-sub">真紅の野球応援コミュニティ</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#features">アプリ機能</a>
+        <a href="#culture">赤ヘル文化</a>
+        <a href="#voices">ファンの声</a>
+        <a href="#faq">よくある質問</a>
+      </nav>
+
+      <button class="btn btn-primary" onclick="openDownloadModal()">無料ダウンロード</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge">
+          <span>●</span> 赤ヘル魂をつなぐ応援アプリ
+        </div>
+        <h1>
+          スタンドの熱狂も、<br />
+          お茶の間の声援も、<br />
+          <span>真紅</span>ひとつに。
+        </h1>
+        <p class="lead">
+          「KOI-NO-OTO（コイノオト）」は、市民球団スピリットを愛するすべてのファンのための応援シンクロ＆観戦ナビアプリ。スクワット応援のリズム共有から、川沿いのボールパーク周辺グルメ、全国の仲間との勝利の乾杯までこれひとつで。
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="openDownloadModal()">今すぐ無料で始める</button>
+          <a href="#features" class="btn btn-outline">機能を見る</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>18.5万+</strong>
+            <span>登録赤ヘルファン</span>
+          </div>
+          <div class="stat-item">
+            <strong>4.9 ★</strong>
+            <span>ストア平均評価</span>
+          </div>
+          <div class="stat-item">
+            <strong>全143試合</strong>
+            <span>リアルタイム応援連動</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Smartphone Mockup -->
+      <div class="phone-wrap">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="app-topbar">
+              <div class="app-topbar-row">
+                <span>川沿いスタジアム</span>
+                <span class="live-pill">8回裏 チャンス</span>
+              </div>
+              <div class="scoreboard-mini">
+                <span>赤ヘル</span>
+                <span class="score-num">4 - 2</span>
+                <span>ビジター</span>
+              </div>
+            </div>
+
+            <div class="app-tabs" role="tablist">
+              <button class="app-tab-btn active" onclick="switchTab('ouen', this)">応援シンクロ</button>
+              <button class="app-tab-btn" onclick="switchTab('navi', this)">観戦ナビ</button>
+              <button class="app-tab-btn" onclick="switchTab('feed', this)">勝利タイムライン</button>
+            </div>
+
+            <div class="app-body">
+              <!-- Tab 1: Ouen Sync -->
+              <div id="tab-ouen" class="tab-panel active">
+                <div class="chant-box">
+                  <small>♪ チャンステーマ発動中！</small>
+                  <div class="chant-lyrics">
+                    「飛ばせ！打て！空へ！<br />
+                    真紅の誇りを胸に刻み、勝利をつかみ取れ！」
+                  </div>
+                </div>
+                <p style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;">
+                  攻撃回の立ったり座ったりする伝統の応援リズムを、スマホの振動と画面フラッシュで完全同期！
+                </p>
+                <button class="squat-trigger" onclick="incrementSquat()">
+                  🔥 応援タップ＆スクワット送信！
+                </button>
+                <div class="squat-meter">
+                  あなたの本日の応援熱量：<strong id="squat-count">24</strong> 回<br />
+                  <span>全国同時シンクロ中：14,820人</span>
+                </div>
+              </div>
+
+              <!-- Tab 2: Ballpark Navi -->
+              <div id="tab-navi" class="tab-panel">
+                <div class="spot-card">
+                  <strong>🚅 駅からのレッドロード混雑度</strong>
+                  現在「やや混雑」・試合開始45分前到着がおすすめ
+                </div>
+                <div class="spot-card">
+                  <strong>🥞 試合後に寄りたい鉄板お好み焼き店</strong>
+                  ユニフォーム着用でソフトドリンク1杯サービス（周辺12店舗連携）
+                </div>
+                <div class="spot-card">
+                  <strong>🏟️ 座席ビュー＆コンコースグルメ</strong>
+                  名物ホルモン天ぷら・赤ヘルヘルメットパフェの売店待ち時間表示
+                </div>
+              </div>
+
+              <!-- Tab 3: Timeline -->
+              <div id="tab-feed" class="tab-panel">
+                <div class="feed-item">
+                  <span class="feed-user">@安芸の鯉党</span>
+                  <span>8回裏の連打鳥肌立った！！現地レフトスタンド最高に赤く染まってる！</span>
+                </div>
+                <div class="feed-item">
+                  <span class="feed-user">@東京在住赤ヘル</span>
+                  <span>仕事終わりにスマホで応援シンクロ参加中！あと3アウト、守護神頼む！</span>
+                </div>
+                <div class="feed-item">
+                  <span class="feed-user">@三世代ファン</span>
+                  <span>祖父の代から受け継いだユニフォームで今日もテレビ前から全力応援！</span>
+                </div>
+              </div>
+
+              <div style="text-align:center; font-size:0.72rem; color:#999; padding-top:8px; border-top:1px solid #eee;">
+                ※画面内のボタンをタップして体験できます
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">FEATURES</span>
+        <h2>野球文化を遊び尽くす4つの柱</h2>
+        <p>現地観戦のワクワクも、遠方からの熱い応援も、ファン同士の絆を深める機能に凝縮しました。</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📣</div>
+          <h3>応援歌＆スクワットシンクロ</h3>
+          <p>打席ごとの選手別応援歌・チャンステーマの歌詞とコールタイミングをリアルタイム表示。テレビ観戦でも球場の一体感とスクワット応援のリズムを共有できます。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🏟️</div>
+          <h3>川沿いボールパーク完全ガイド</h3>
+          <p>JR駅からの徒歩ルート混雑状況、売店グルメの待ち時間、座席からの見え方投稿まで網羅。初めての現地観戦でも迷わず楽しめます。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔥</div>
+          <h3>勝利の「勝ちほー！」乾杯</h3>
+          <p>試合終了と同時に画面が真紅と黄金の紙吹雪に変化！全国のファンとワンタップで乾杯し、今日のヒーロー選手に熱いメッセージを送れます。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🏆</div>
+          <h3>三世代・赤ヘルヒストリー検定</h3>
+          <p>1975年の初優勝や伝説の逆転劇、歴代名選手の記録まで、親子三世代で語り合えるクイズ＆デジタル観戦スタンプ帳を搭載。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Culture & Gamification Section -->
+  <section id="culture" class="culture-section">
+    <div class="container culture-grid">
+      <div>
+        <span style="font-weight:800; letter-spacing:0.1em; color:var(--gold); font-size:0.85rem;">CRIMSON PRIDE</span>
+        <h2>地元に根づく市民球団への愛を、デジタルの記録に。</h2>
+        <p>
+          街中が赤に染まる高揚感、家族や仲間と肩を組んで歌う勝利の歌、そして逆境から何度も這い上がる「鯉の滝登り」の精神。KOI-NO-OTOは、あなたの毎試合の応援を一生の宝物として記録します。
+        </p>
+        <ul class="culture-list">
+          <li>✓ 現地チェックイン＆テレビ観戦ログで勝敗ジンクスを自動分析</li>
+          <li>✓ 県内の提携お好み焼き店・飲食店で使えるファン特典クーポン</li>
+          <li>✓ ビジター遠征時の関東・関西赤ヘルファン集合スポットマップ</li>
+        </ul>
+      </div>
+
+      <div class="rank-card">
+        <h3>赤ヘルファン・ロイヤリティランク</h3>
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:14px;">
+          観戦回数や応援シンクロ参加で称号がステップアップ！
+        </p>
+        <div class="rank-tier">
+          <div>
+            <strong>Lv.1 若鯉ルーキー</strong><br />
+            <span style="font-size:0.78rem; color:var(--muted);">アプリ登録＆初回応援参加</span>
+          </div>
+          <span class="rank-badge">START</span>
+        </div>
+        <div class="rank-tier">
+          <div>
+            <strong>Lv.10 レッドスタンド常連</strong><br />
+            <span style="font-size:0.78rem; color:var(--muted);">通算10試合観戦＆応援歌マスター</span>
+          </div>
+          <span class="rank-badge">POPULAR</span>
+        </div>
+        <div class="rank-tier" style="border:1.5px solid var(--gold); background:#FFFDF5;">
+          <div>
+            <strong>Lv.50 黄金時代の伝説（レジェンド）</strong><br />
+            <span style="font-size:0.78rem; color:var(--muted);">全シーズン完走＆神勝率達成</span>
+          </div>
+          <span class="rank-badge" style="background:var(--gold); color:#1A1A1F;">LEGEND</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- User Voices -->
+  <section id="voices">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">USER VOICES</span>
+        <h2>全国のファンから届く熱い声</h2>
+        <p>地元組から遠く離れた遠征組まで、世代を超えて愛用されています。</p>
+      </div>
+
+      <div class="voices-grid">
+        <div class="voice-card">
+          <div class="voice-header">
+            <div class="avatar">広</div>
+            <div class="voice-meta">
+              <strong>30代・市南区在住</strong>
+              <span>年間25試合現地観戦</span>
+            </div>
+          </div>
+          <p style="font-size:0.92rem; color:var(--muted);">
+            「新人の応援歌を覚えるのに最高です！試合後の提携お好み焼き店クーポンも毎回使っていて、仲間との祝勝会がさらに楽しくなりました。」
+          </p>
+        </div>
+
+        <div class="voice-card">
+          <div class="voice-header">
+            <div class="avatar">関</div>
+            <div class="voice-meta">
+              <strong>40代・神奈川県在住</strong>
+              <span>関東ビジター球場専門</span>
+            </div>
+          </div>
+          <p style="font-size:0.92rem; color:var(--muted);">
+            「離れて15年経ちますが、試合の日はこのアプリを開くと地元の居酒屋にいるような一体感があります。勝ちほー通知の瞬間がたまりません。」
+          </p>
+        </div>
+
+        <div class="voice-card">
+          <div class="voice-header">
+            <div class="avatar">家</div>
+            <div class="voice-meta">
+              <strong>20代・大学生ファン</strong>
+              <span>親子三世代で観戦</span>
+            </div>
+          </div>
+          <p style="font-size:0.92rem; color:var(--muted);">
+            「祖父と昔の優勝エピソードクイズで盛り上がっています。観戦記録の勝率カレンダーが見やすくて、今シーズンは現地勝率7割を超えました！」
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong style="color:#fff; font-size:1.1rem;">KOI-NO-OTO（コイノオト）</strong>
+        <p style="margin-top:4px;">赤ヘルファンのための応援コミュニティアプリ</p>
+      </div>
+      <div class="footer-links">
+        <a href="#features">機能紹介</a>
+        <a href="#culture">赤ヘル文化</a>
+        <a href="#voices">ファンの声</a>
+        <a href="#faq">よくある質問</a>
+        <a href="javascript:void(0)" onclick="openDownloadModal()">利用規約・プライバシー</a>
+      </div>
+    </div>
+    <p class="disclaimer">
+      ※本Webページは架空の応援アプリケーションの紹介デモページです。実在の団体・球団・企業とは一切関係ありません。
+    </p>
+  </footer>
+
+  <!-- Download Modal -->
+  <div id="downloadModal" class="modal-backdrop" onclick="closeDownloadModal(event)">
+    <div class="modal-card">
+      <div style="font-size:2.4rem; margin-bottom:10px;">⚾️🔥</div>
+      <h3 style="font-size:1.3rem; font-weight:900; color:var(--crimson); margin-bottom:8px;">
+        KOI-NO-OTO ダウンロード案内
+      </h3>
+      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:20px;">
+        こちらは架空アプリのデモ紹介ページです。スマートフォン向けストア配信イメージを体験いただけます。
+      </p>
+      <div style="background:var(--crimson-soft); padding:16px; border-radius:14px; margin-bottom:20px; font-weight:800; color:var(--crimson); font-size:0.88rem;">
+        対応OS：iOS 16.0以降 / Android 11.0以降<br />
+        アプリサイズ：48.2 MB（無料）
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="document.getElementById('downloadModal').classList.remove('show')">
+        閉じる
+      </button>
+    </div>
+  </div>
+
+  <script>
+    let squatCount = 24;
+
+    function switchTab(tabKey, btn) {
+      document.querySelectorAll('.app-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + tabKey).classList.add('active');
+    }
+
+    function incrementSquat() {
+      squatCount += 1;
+      const el = document.getElementById('squat-count');
+      el.textContent = squatCount;
+      el.style.transform = 'scale(1.25)';
+      setTimeout(() => {
+        el.style.transform = 'scale(1)';
+      }, 150);
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      item.classList.toggle('open');
+    }
+
+    function openDownloadModal() {
+      document.getElementById('downloadModal').classList.add('show');
+    }
+
+    function closeDownloadModal(e) {
+      if (e.target.id === 'downloadModal') {
+        document.getElementById('downloadModal').classList.remove('show');
+      }
+    }
+  </script>
+</body>
+</html>
